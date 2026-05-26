@@ -1,0 +1,1115 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>副担任 mirAI NEXT｜教育OS for N-E.X.T.</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;500;700;900&family=Inter:wght@400;600;700;900&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --primary:#0B2E5C;
+    --primary-2:#1853A6;
+    --accent:#E60012;
+    --accent-2:#FF6B6B;
+    --teal:#00A99D;
+    --gold:#D4A017;
+    --bg:#F4F6FB;
+    --bg-card:#FFFFFF;
+    --text:#0F172A;
+    --text-sub:#475569;
+    --text-mute:#94A3B8;
+    --line:#E2E8F0;
+    --green:#16A34A;
+    --orange:#F97316;
+    --purple:#7C3AED;
+    --shadow:0 4px 24px rgba(15,23,42,0.06);
+    --shadow-lg:0 12px 40px rgba(15,23,42,0.10);
+    --radius:14px;
+    --radius-sm:8px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{font-family:'Noto Sans JP','Inter',sans-serif;background:var(--bg);color:var(--text);-webkit-font-smoothing:antialiased;line-height:1.6}
+  body{min-height:100vh}
+
+  /* ===== Header ===== */
+  .topbar{background:linear-gradient(135deg,var(--primary) 0%,var(--primary-2) 100%);color:#fff;position:sticky;top:0;z-index:100;box-shadow:0 2px 12px rgba(0,0,0,.12)}
+  .topbar-inner{max-width:1440px;margin:0 auto;padding:14px 28px;display:flex;align-items:center;gap:24px}
+  .brand{display:flex;align-items:center;gap:14px}
+  .brand-mark{width:42px;height:42px;border-radius:10px;background:linear-gradient(135deg,#fff 0%,#FFE5E5 100%);display:grid;place-items:center;color:var(--accent);font-weight:900;font-size:20px;box-shadow:0 4px 12px rgba(230,0,18,.3)}
+  .brand-text h1{font-size:18px;font-weight:900;letter-spacing:.02em}
+  .brand-text h1 .next{color:#FFD23F}
+  .brand-text p{font-size:11px;opacity:.75;letter-spacing:.08em;font-weight:400}
+  .topbar-spacer{flex:1}
+  .partner{display:flex;align-items:center;gap:10px;padding:6px 14px;border-radius:20px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2);font-size:11px}
+  .partner-dot{width:6px;height:6px;border-radius:50%;background:#FFD23F}
+  .header-status{display:flex;align-items:center;gap:8px;font-size:12px;opacity:.85}
+  .pulse{width:8px;height:8px;border-radius:50%;background:#22C55E;box-shadow:0 0 0 0 rgba(34,197,94,.6);animation:pulse 2s infinite}
+  @keyframes pulse{0%{box-shadow:0 0 0 0 rgba(34,197,94,.6)}70%{box-shadow:0 0 0 10px rgba(34,197,94,0)}100%{box-shadow:0 0 0 0 rgba(34,197,94,0)}}
+
+  /* ===== View Tabs ===== */
+  .viewtabs{background:#fff;border-bottom:1px solid var(--line);position:sticky;top:70px;z-index:90}
+  .viewtabs-inner{max-width:1440px;margin:0 auto;padding:0 28px;display:flex;align-items:center;gap:4px;overflow-x:auto}
+  .vtab{padding:16px 22px;font-size:14px;font-weight:700;color:var(--text-mute);cursor:pointer;border-bottom:3px solid transparent;display:flex;align-items:center;gap:10px;white-space:nowrap;transition:all .2s;background:none;border-top:none;border-left:none;border-right:none;font-family:inherit}
+  .vtab:hover{color:var(--primary)}
+  .vtab.active{color:var(--primary);border-bottom-color:var(--accent)}
+  .vtab-icon{width:22px;height:22px;border-radius:6px;display:grid;place-items:center;background:var(--bg);font-size:12px}
+  .vtab.active .vtab-icon{background:var(--primary);color:#fff}
+  .vtab-badge{font-size:10px;padding:2px 8px;border-radius:10px;background:var(--bg);color:var(--text-sub);font-weight:600}
+  .vtab.active .vtab-badge{background:#FFE5E5;color:var(--accent)}
+
+  /* ===== Main ===== */
+  main{max-width:1440px;margin:0 auto;padding:24px 28px 80px}
+  .view{display:none}
+  .view.active{display:block;animation:fadeUp .4s ease-out}
+  @keyframes fadeUp{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+
+  /* ===== Hero ===== */
+  .hero{background:linear-gradient(135deg,#0B2E5C 0%,#1853A6 50%,#0B2E5C 100%);color:#fff;border-radius:20px;padding:32px 36px;margin-bottom:24px;position:relative;overflow:hidden}
+  .hero::before{content:"";position:absolute;right:-80px;top:-80px;width:300px;height:300px;border-radius:50%;background:radial-gradient(circle,rgba(255,210,63,.15) 0%,transparent 70%)}
+  .hero::after{content:"";position:absolute;left:-60px;bottom:-100px;width:280px;height:280px;border-radius:50%;background:radial-gradient(circle,rgba(230,0,18,.12) 0%,transparent 70%)}
+  .hero-content{position:relative;z-index:1;display:grid;grid-template-columns:1fr auto;gap:28px;align-items:center}
+  .hero h2{font-size:26px;font-weight:900;line-height:1.4;margin-bottom:8px}
+  .hero h2 .em{color:#FFD23F}
+  .hero p{font-size:13px;opacity:.85;max-width:640px}
+  .hero-kpis{display:flex;gap:16px}
+  .hero-kpi{text-align:center;padding:14px 20px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);border-radius:12px;backdrop-filter:blur(8px);min-width:110px}
+  .hero-kpi .num{font-size:26px;font-weight:900;color:#FFD23F;font-family:'Inter',sans-serif}
+  .hero-kpi .lbl{font-size:10px;opacity:.8;letter-spacing:.05em}
+
+  /* ===== Grid layout ===== */
+  .grid{display:grid;gap:20px}
+  .grid-2{grid-template-columns:1fr 1fr}
+  .grid-3{grid-template-columns:repeat(3,1fr)}
+  .grid-4{grid-template-columns:repeat(4,1fr)}
+  .grid-2-1{grid-template-columns:2fr 1fr}
+  .grid-1-2{grid-template-columns:1fr 2fr}
+
+  /* ===== Card ===== */
+  .card{background:var(--bg-card);border-radius:var(--radius);padding:22px;box-shadow:var(--shadow);border:1px solid var(--line)}
+  .card-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:16px}
+  .card-title{font-size:15px;font-weight:700;display:flex;align-items:center;gap:10px}
+  .card-title .icon{width:28px;height:28px;border-radius:8px;display:grid;place-items:center;font-size:14px;color:#fff;background:var(--primary)}
+  .card-title .icon.red{background:var(--accent)}
+  .card-title .icon.teal{background:var(--teal)}
+  .card-title .icon.gold{background:var(--gold)}
+  .card-title .icon.purple{background:var(--purple)}
+  .card-title .icon.green{background:var(--green)}
+  .card-title .icon.orange{background:var(--orange)}
+  .card-sub{font-size:11px;color:var(--text-mute)}
+  .badge{font-size:10px;padding:3px 10px;border-radius:12px;background:var(--bg);color:var(--text-sub);font-weight:600;letter-spacing:.04em}
+  .badge.red{background:#FFE5E5;color:var(--accent)}
+  .badge.green{background:#DCFCE7;color:var(--green)}
+  .badge.gold{background:#FEF3C7;color:#B45309}
+
+  /* ===== KPI Tiles ===== */
+  .kpi-tile{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:18px 20px;position:relative;overflow:hidden}
+  .kpi-tile::before{content:"";position:absolute;top:0;left:0;width:4px;height:100%;background:var(--primary)}
+  .kpi-tile.red::before{background:var(--accent)}
+  .kpi-tile.teal::before{background:var(--teal)}
+  .kpi-tile.gold::before{background:var(--gold)}
+  .kpi-tile .lbl{font-size:11px;color:var(--text-mute);font-weight:600;letter-spacing:.05em;margin-bottom:6px}
+  .kpi-tile .val{font-size:30px;font-weight:900;color:var(--text);font-family:'Inter',sans-serif;line-height:1}
+  .kpi-tile .val .unit{font-size:14px;font-weight:700;color:var(--text-sub);margin-left:4px}
+  .kpi-tile .trend{font-size:11px;margin-top:8px;display:flex;align-items:center;gap:4px}
+  .trend.up{color:var(--green)}
+  .trend.down{color:var(--accent)}
+
+  /* ===== Buttons ===== */
+  .btn{padding:10px 18px;border-radius:8px;font-size:13px;font-weight:700;cursor:pointer;border:none;font-family:inherit;display:inline-flex;align-items:center;gap:6px;transition:all .2s}
+  .btn-primary{background:var(--primary);color:#fff}
+  .btn-primary:hover{background:var(--primary-2);transform:translateY(-1px);box-shadow:0 6px 16px rgba(11,46,92,.25)}
+  .btn-red{background:var(--accent);color:#fff}
+  .btn-red:hover{background:#C8000F;transform:translateY(-1px)}
+  .btn-ghost{background:transparent;color:var(--primary);border:1px solid var(--line)}
+  .btn-ghost:hover{background:var(--bg)}
+  .btn-sm{padding:6px 12px;font-size:11px}
+
+  /* ===== Forms ===== */
+  .form-row{margin-bottom:14px}
+  .form-row label{display:block;font-size:11px;color:var(--text-sub);font-weight:700;margin-bottom:6px;letter-spacing:.04em}
+  .form-row input,.form-row select,.form-row textarea{width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:8px;font-size:13px;font-family:inherit;background:#fff;transition:border-color .2s}
+  .form-row input:focus,.form-row select:focus,.form-row textarea:focus{outline:none;border-color:var(--primary-2);box-shadow:0 0 0 3px rgba(24,83,166,.1)}
+  .form-row textarea{resize:vertical;min-height:80px}
+  .chip-set{display:flex;flex-wrap:wrap;gap:6px}
+  .chip{padding:6px 12px;border:1px solid var(--line);border-radius:16px;font-size:11px;cursor:pointer;background:#fff;transition:all .15s;user-select:none}
+  .chip:hover{border-color:var(--primary-2)}
+  .chip.active{background:var(--primary);color:#fff;border-color:var(--primary)}
+
+  /* ===== Chart bars ===== */
+  .barchart{display:flex;align-items:flex-end;gap:8px;height:160px;padding:0 4px}
+  .bar-col{flex:1;display:flex;flex-direction:column;align-items:center;gap:6px}
+  .bar{width:100%;background:linear-gradient(180deg,var(--primary-2) 0%,var(--primary) 100%);border-radius:6px 6px 0 0;position:relative;transition:height .8s cubic-bezier(.4,0,.2,1)}
+  .bar::after{content:attr(data-val);position:absolute;top:-18px;left:50%;transform:translateX(-50%);font-size:10px;font-weight:700;color:var(--text)}
+  .bar.red{background:linear-gradient(180deg,var(--accent-2) 0%,var(--accent) 100%)}
+  .bar.teal{background:linear-gradient(180deg,#22D3CB 0%,var(--teal) 100%)}
+  .bar-lbl{font-size:10px;color:var(--text-mute);font-weight:600}
+
+  /* ===== Donut ===== */
+  .donut-wrap{display:flex;align-items:center;gap:20px}
+  .donut{position:relative;width:140px;height:140px;flex-shrink:0}
+  .donut svg{transform:rotate(-90deg)}
+  .donut-center{position:absolute;inset:0;display:grid;place-items:center;text-align:center}
+  .donut-center .v{font-size:26px;font-weight:900;font-family:'Inter',sans-serif;color:var(--primary)}
+  .donut-center .l{font-size:10px;color:var(--text-mute);font-weight:600}
+  .legend{flex:1;display:grid;gap:8px}
+  .legend-item{display:flex;align-items:center;gap:8px;font-size:12px}
+  .legend-dot{width:10px;height:10px;border-radius:3px;flex-shrink:0}
+
+  /* ===== Map (Japan) ===== */
+  .japan-wrap{position:relative}
+  .japan-map{width:100%;height:auto;display:block}
+  .pin{fill:var(--accent);stroke:#fff;stroke-width:1.5;cursor:pointer;transition:transform .2s}
+  .pin:hover{transform:scale(1.4)}
+  .pin.gold{fill:var(--gold)}
+  .pin.teal{fill:var(--teal)}
+
+  /* ===== Table ===== */
+  .tbl{width:100%;border-collapse:collapse;font-size:12px}
+  .tbl th{text-align:left;padding:10px 12px;background:var(--bg);color:var(--text-sub);font-weight:700;font-size:11px;letter-spacing:.04em;border-bottom:1px solid var(--line)}
+  .tbl td{padding:10px 12px;border-bottom:1px solid var(--line)}
+  .tbl tr:hover td{background:#FAFBFE}
+  .tbl .col-num{font-family:'Inter',sans-serif;font-weight:700;text-align:right}
+
+  /* ===== AI Generate Box ===== */
+  .ai-gen{background:linear-gradient(135deg,#0B2E5C 0%,#1853A6 100%);color:#fff;border-radius:var(--radius);padding:22px;position:relative;overflow:hidden}
+  .ai-gen::before{content:"";position:absolute;top:0;right:0;width:240px;height:240px;background:radial-gradient(circle,rgba(255,210,63,.18) 0%,transparent 60%);border-radius:50%;transform:translate(40%,-40%)}
+  .ai-gen-head{display:flex;align-items:center;gap:12px;margin-bottom:14px;position:relative}
+  .ai-gen-head .ai-icon{width:36px;height:36px;border-radius:10px;background:linear-gradient(135deg,#FFD23F 0%,#FF6B6B 100%);display:grid;place-items:center;font-size:18px;font-weight:900;color:#0B2E5C}
+  .ai-gen-head h3{font-size:15px;font-weight:800}
+  .ai-gen-head p{font-size:11px;opacity:.75}
+  .ai-output{background:rgba(0,0,0,.25);border:1px solid rgba(255,255,255,.12);border-radius:10px;padding:16px;min-height:140px;font-size:12px;line-height:1.8;position:relative}
+  .ai-output .cursor{display:inline-block;width:2px;height:14px;background:#FFD23F;animation:blink 1s infinite;vertical-align:middle;margin-left:2px}
+  @keyframes blink{0%,49%{opacity:1}50%,100%{opacity:0}}
+  .ai-progress{height:4px;background:rgba(255,255,255,.15);border-radius:4px;overflow:hidden;margin-top:12px}
+  .ai-progress-bar{height:100%;background:linear-gradient(90deg,#FFD23F,#FF6B6B);width:0;transition:width .3s}
+
+  /* ===== Rubric ===== */
+  .rubric{width:100%;border-collapse:separate;border-spacing:0;font-size:11.5px}
+  .rubric th{background:var(--primary);color:#fff;padding:10px;font-weight:700;font-size:11px}
+  .rubric th:first-child{border-radius:8px 0 0 0}
+  .rubric th:last-child{border-radius:0 8px 0 0}
+  .rubric td{padding:10px;border:1px solid var(--line);vertical-align:top;line-height:1.5}
+  .rubric td.lvl{font-weight:700;background:#FAFBFE;text-align:center;color:var(--primary)}
+  .rubric .lv-S{background:linear-gradient(135deg,#FFE5E5 0%,#FFD8D8 100%);color:var(--accent)}
+  .rubric .lv-A{background:#FEF3C7;color:#B45309}
+  .rubric .lv-B{background:#DCFCE7;color:var(--green)}
+  .rubric .lv-C{background:#E0F2FE;color:#0369A1}
+
+  /* ===== Classroom layout ===== */
+  .classroom{background:linear-gradient(135deg,#F0F4FA 0%,#E5ECF7 100%);border:2px dashed var(--line);border-radius:14px;padding:20px;position:relative;min-height:280px}
+  .zone{position:absolute;border-radius:10px;padding:10px;display:flex;flex-direction:column;justify-content:space-between;color:#fff;font-size:11px;font-weight:700;box-shadow:0 4px 12px rgba(0,0,0,.08)}
+  .zone .zlbl{font-size:10px;opacity:.85;font-weight:500}
+  .zone .znum{font-size:18px;font-weight:900;font-family:'Inter',sans-serif}
+  .zone.home{background:linear-gradient(135deg,var(--primary) 0%,var(--primary-2) 100%);top:14px;left:14px;width:38%;height:48%}
+  .zone.present{background:linear-gradient(135deg,var(--accent) 0%,#FF8585 100%);top:14px;right:14px;width:38%;height:32%}
+  .zone.consult{background:linear-gradient(135deg,var(--teal) 0%,#22D3CB 100%);top:52%;right:14px;width:38%;height:43%;transform:translateY(-14px)}
+  .zone.remote{background:linear-gradient(135deg,var(--purple) 0%,#A78BFA 100%);bottom:14px;left:14px;width:38%;height:32%}
+  .seat{display:inline-block;width:14px;height:14px;border-radius:3px;background:rgba(255,255,255,.5);margin:2px}
+  .seat.taken{background:#FFD23F}
+
+  /* ===== Chat ===== */
+  .chat{background:linear-gradient(180deg,#F8FAFE 0%,#fff 100%);border:1px solid var(--line);border-radius:14px;padding:20px;height:440px;display:flex;flex-direction:column}
+  .chat-log{flex:1;overflow-y:auto;display:flex;flex-direction:column;gap:14px;padding-right:8px}
+  .msg{display:flex;gap:10px;max-width:88%}
+  .msg.ai{align-self:flex-start}
+  .msg.me{align-self:flex-end;flex-direction:row-reverse}
+  .msg-avatar{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;font-size:13px;font-weight:900;flex-shrink:0}
+  .msg.ai .msg-avatar{background:linear-gradient(135deg,var(--accent) 0%,#FF8585 100%);color:#fff}
+  .msg.me .msg-avatar{background:var(--primary);color:#fff}
+  .msg-bubble{padding:12px 14px;border-radius:14px;font-size:12.5px;line-height:1.7}
+  .msg.ai .msg-bubble{background:#fff;border:1px solid var(--line);border-top-left-radius:4px}
+  .msg.me .msg-bubble{background:var(--primary);color:#fff;border-top-right-radius:4px}
+  .chat-input{display:flex;gap:8px;margin-top:14px;padding-top:14px;border-top:1px solid var(--line)}
+  .chat-input input{flex:1;padding:12px 14px;border:1px solid var(--line);border-radius:10px;font-size:13px;font-family:inherit}
+  .chat-input input:focus{outline:none;border-color:var(--primary-2)}
+  .quick-replies{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+  .quick-replies .qr{font-size:11px;padding:6px 12px;border:1px solid var(--line);background:#fff;border-radius:14px;cursor:pointer;color:var(--text-sub)}
+  .quick-replies .qr:hover{background:var(--primary);color:#fff;border-color:var(--primary)}
+
+  /* ===== Radar ===== */
+  .radar-wrap{display:flex;gap:16px;align-items:center}
+  .radar{width:240px;height:240px;flex-shrink:0}
+  .radar-info{flex:1}
+  .radar-info h4{font-size:12px;color:var(--text-sub);margin-bottom:8px}
+  .radar-skill{display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px dotted var(--line);font-size:12px}
+  .radar-skill .v{font-weight:700;color:var(--primary);font-family:'Inter',sans-serif}
+
+  /* ===== Portfolio timeline ===== */
+  .timeline{position:relative;padding-left:28px}
+  .timeline::before{content:"";position:absolute;left:9px;top:6px;bottom:6px;width:2px;background:linear-gradient(180deg,var(--accent) 0%,var(--gold) 50%,var(--primary) 100%)}
+  .tl-item{position:relative;margin-bottom:18px}
+  .tl-item::before{content:"";position:absolute;left:-23px;top:6px;width:14px;height:14px;border-radius:50%;background:#fff;border:3px solid var(--accent)}
+  .tl-item.y2::before{border-color:var(--gold)}
+  .tl-item.y3::before{border-color:var(--primary)}
+  .tl-date{font-size:10px;color:var(--text-mute);font-weight:700;letter-spacing:.05em;margin-bottom:2px}
+  .tl-title{font-size:13px;font-weight:700;margin-bottom:4px}
+  .tl-desc{font-size:11.5px;color:var(--text-sub);line-height:1.6}
+
+  /* ===== Feature grid ===== */
+  .feature-strip{display:grid;grid-template-columns:repeat(8,1fr);gap:10px;margin-bottom:24px}
+  .fs-item{background:#fff;border:1px solid var(--line);border-radius:10px;padding:12px 8px;text-align:center;cursor:pointer;transition:all .2s}
+  .fs-item:hover{transform:translateY(-2px);box-shadow:var(--shadow);border-color:var(--primary-2)}
+  .fs-ic{width:32px;height:32px;border-radius:8px;background:linear-gradient(135deg,var(--primary) 0%,var(--primary-2) 100%);margin:0 auto 6px;display:grid;place-items:center;font-size:14px;color:#fff;font-weight:900}
+  .fs-lbl{font-size:10.5px;font-weight:600;color:var(--text)}
+
+  /* ===== Document preview ===== */
+  .doc-preview{background:#fff;border:1px solid var(--line);border-radius:8px;padding:20px;font-size:11px;line-height:1.8;box-shadow:0 8px 24px rgba(0,0,0,.04);min-height:220px;position:relative}
+  .doc-preview .doc-stamp{position:absolute;top:14px;right:14px;border:2px solid var(--accent);color:var(--accent);padding:4px 10px;font-size:9px;font-weight:900;border-radius:4px;transform:rotate(-8deg);letter-spacing:.05em;opacity:.85}
+  .doc-preview h5{font-size:13px;font-weight:900;text-align:center;margin-bottom:12px;color:var(--primary)}
+  .doc-preview .doc-meta{font-size:9.5px;color:var(--text-mute);text-align:right;margin-bottom:10px}
+  .doc-preview .doc-body p{margin-bottom:6px;font-size:10.5px}
+  .doc-preview .doc-body .label{font-weight:700;color:var(--primary)}
+
+  /* ===== Footer ===== */
+  footer{background:#0F172A;color:#94A3B8;padding:32px 28px;font-size:11px;margin-top:40px}
+  .footer-inner{max-width:1440px;margin:0 auto;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:16px}
+
+  /* ===== Section title ===== */
+  .section-title{font-size:18px;font-weight:900;margin:8px 0 16px;display:flex;align-items:center;gap:12px}
+  .section-title::before{content:"";width:4px;height:18px;background:var(--accent);border-radius:2px}
+  .section-title .sub{font-size:11px;color:var(--text-mute);font-weight:400;letter-spacing:.05em}
+
+  /* ===== Responsive ===== */
+  @media (max-width:1100px){
+    .grid-3,.grid-4{grid-template-columns:repeat(2,1fr)}
+    .feature-strip{grid-template-columns:repeat(4,1fr)}
+    .hero-content{grid-template-columns:1fr}
+    .hero-kpis{flex-wrap:wrap}
+  }
+  @media (max-width:720px){
+    .grid-2,.grid-3,.grid-4,.grid-2-1,.grid-1-2{grid-template-columns:1fr}
+    .feature-strip{grid-template-columns:repeat(2,1fr)}
+    .topbar-inner{flex-wrap:wrap}
+    .hero{padding:22px}
+    main{padding:16px}
+  }
+
+  /* ===== Modal ===== */
+  .modal-bg{position:fixed;inset:0;background:rgba(15,23,42,.6);backdrop-filter:blur(6px);z-index:1000;display:none;align-items:center;justify-content:center;padding:20px}
+  .modal-bg.show{display:flex}
+  .modal{background:#fff;border-radius:16px;max-width:560px;width:100%;padding:28px;box-shadow:var(--shadow-lg);max-height:85vh;overflow-y:auto}
+  .modal h3{font-size:18px;font-weight:900;margin-bottom:12px;color:var(--primary)}
+  .modal-close{float:right;background:var(--bg);border:none;width:32px;height:32px;border-radius:50%;cursor:pointer;font-size:18px;color:var(--text-sub)}
+
+  /* ===== Toast ===== */
+  .toast{position:fixed;bottom:24px;right:24px;background:var(--text);color:#fff;padding:14px 20px;border-radius:12px;font-size:13px;font-weight:600;box-shadow:var(--shadow-lg);z-index:2000;display:none;align-items:center;gap:10px;animation:slideIn .3s ease-out}
+  .toast.show{display:flex}
+  @keyframes slideIn{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+  .toast-dot{width:10px;height:10px;border-radius:50%;background:#22C55E}
+</style>
+</head>
+<body>
+
+<!-- ===== Header ===== -->
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="brand">
+      <div class="brand-mark">mi</div>
+      <div class="brand-text">
+        <h1>副担任 mirAI <span class="next">NEXT</span></h1>
+        <p>EDUCATION OS for N-E.X.T. HIGH SCHOOL PACKAGE</p>
+      </div>
+    </div>
+    <div class="topbar-spacer"></div>
+    <div class="partner">
+      <span class="partner-dot"></span>
+      <span>朝日新聞社グループ メディア・教材ネットワーク連携</span>
+    </div>
+    <div class="header-status">
+      <span class="pulse"></span>
+      <span>稼働中 100校</span>
+    </div>
+  </div>
+</header>
+
+<!-- ===== View Tabs ===== -->
+<nav class="viewtabs">
+  <div class="viewtabs-inner">
+    <button class="vtab active" data-view="exec">
+      <span class="vtab-icon">EX</span>
+      <span>意思決定者ビュー</span>
+      <span class="vtab-badge">教育委員会／校長</span>
+    </button>
+    <button class="vtab" data-view="teacher">
+      <span class="vtab-icon">TC</span>
+      <span>教員ビュー</span>
+      <span class="vtab-badge">日常運用</span>
+    </button>
+    <button class="vtab" data-view="student">
+      <span class="vtab-icon">ST</span>
+      <span>生徒ビュー</span>
+      <span class="vtab-badge">副担任mirAI対話</span>
+    </button>
+  </div>
+</nav>
+
+<main>
+
+<!-- ============ EXECUTIVE VIEW ============ -->
+<section class="view active" id="view-exec">
+
+  <div class="hero">
+    <div class="hero-content">
+      <div>
+        <h2>先生に<span class="em">時間</span>を、生徒に<span class="em">未来</span>を。</h2>
+        <p>AIが授業づくりから評価までワンストップでサポート。先生の働き方改革と生徒の学びの質を同時に向上させ、自治体・学校全体で使える安心の教育基盤として、データに基づく指導・支援で学力・非認知能力を伸長します。</p>
+      </div>
+      <div class="hero-kpis">
+        <div class="hero-kpi"><div class="num">100</div><div class="lbl">DEPLOYED SCHOOLS</div></div>
+        <div class="hero-kpi"><div class="num">62%</div><div class="lbl">教員業務削減</div></div>
+        <div class="hero-kpi"><div class="num">3,847</div><div class="lbl">月間振り返り数</div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 基本実装機能ストリップ -->
+  <div class="feature-strip">
+    <div class="fs-item"><div class="fs-ic">T</div><div class="fs-lbl">テーマ登録</div></div>
+    <div class="fs-item"><div class="fs-ic">L</div><div class="fs-lbl">授業生成</div></div>
+    <div class="fs-item"><div class="fs-ic">R</div><div class="fs-lbl">ルーブリック生成</div></div>
+    <div class="fs-item"><div class="fs-ic">G</div><div class="fs-lbl">実施ログ</div></div>
+    <div class="fs-item"><div class="fs-ic">D</div><div class="fs-lbl">ダッシュボード</div></div>
+    <div class="fs-item"><div class="fs-ic">M</div><div class="fs-lbl">mirAI連携</div></div>
+    <div class="fs-item"><div class="fs-ic">X</div><div class="fs-lbl">横展開DB</div></div>
+    <div class="fs-item"><div class="fs-ic">P</div><div class="fs-lbl">申請資料出力</div></div>
+  </div>
+
+  <h2 class="section-title">経営ダッシュボード <span class="sub">/ KPI Real-time Aggregation</span></h2>
+
+  <!-- KPI Tiles -->
+  <div class="grid grid-4" style="margin-bottom:24px">
+    <div class="kpi-tile"><div class="lbl">導入校数</div><div class="val">100<span class="unit">校</span></div><div class="trend up">▲ 前月比 +12校</div></div>
+    <div class="kpi-tile red"><div class="lbl">教員業務削減時間</div><div class="val">8.4<span class="unit">h/週</span></div><div class="trend up">▲ 目標達成 +127%</div></div>
+    <div class="kpi-tile teal"><div class="lbl">生徒1人あたり振り返り</div><div class="val">14.2<span class="unit">回/年</span></div><div class="trend up">▲ 全国平均の3.6倍</div></div>
+    <div class="kpi-tile gold"><div class="lbl">進路実現率</div><div class="val">94.3<span class="unit">%</span></div><div class="trend up">▲ 前年比 +8.2pt</div></div>
+  </div>
+
+  <div class="grid grid-2-1" style="margin-bottom:24px">
+    <!-- Chart -->
+    <div class="card">
+      <div class="card-head">
+        <div class="card-title"><span class="icon">D</span>授業実施数の推移（直近6ヶ月）</div>
+        <span class="badge green">▲ 累計 4,128 コマ</span>
+      </div>
+      <div class="barchart" id="bar1">
+        <div class="bar-col"><div class="bar" data-val="412" style="height:48%"></div><div class="bar-lbl">12月</div></div>
+        <div class="bar-col"><div class="bar" data-val="486" style="height:58%"></div><div class="bar-lbl">1月</div></div>
+        <div class="bar-col"><div class="bar red" data-val="624" style="height:72%"></div><div class="bar-lbl">2月</div></div>
+        <div class="bar-col"><div class="bar red" data-val="712" style="height:82%"></div><div class="bar-lbl">3月</div></div>
+        <div class="bar-col"><div class="bar teal" data-val="858" style="height:96%"></div><div class="bar-lbl">4月</div></div>
+        <div class="bar-col"><div class="bar teal" data-val="1036" style="height:100%"></div><div class="bar-lbl">5月</div></div>
+      </div>
+    </div>
+
+    <!-- Donut -->
+    <div class="card">
+      <div class="card-head">
+        <div class="card-title"><span class="icon teal">A</span>活用シーン比率</div>
+      </div>
+      <div class="donut-wrap">
+        <div class="donut">
+          <svg viewBox="0 0 36 36" width="140" height="140">
+            <circle cx="18" cy="18" r="15.9" fill="none" stroke="#E2E8F0" stroke-width="3"/>
+            <circle cx="18" cy="18" r="15.9" fill="none" stroke="#0B2E5C" stroke-width="3" stroke-dasharray="38 100"/>
+            <circle cx="18" cy="18" r="15.9" fill="none" stroke="#E60012" stroke-width="3" stroke-dasharray="26 100" stroke-dashoffset="-38"/>
+            <circle cx="18" cy="18" r="15.9" fill="none" stroke="#00A99D" stroke-width="3" stroke-dasharray="22 100" stroke-dashoffset="-64"/>
+            <circle cx="18" cy="18" r="15.9" fill="none" stroke="#D4A017" stroke-width="3" stroke-dasharray="14 100" stroke-dashoffset="-86"/>
+          </svg>
+          <div class="donut-center"><div><div class="v">100</div><div class="l">活用シーン</div></div></div>
+        </div>
+        <div class="legend">
+          <div class="legend-item"><span class="legend-dot" style="background:#0B2E5C"></span>探究・総合 <strong style="margin-left:auto">38%</strong></div>
+          <div class="legend-item"><span class="legend-dot" style="background:#E60012"></span>キャリア・進路 <strong style="margin-left:auto">26%</strong></div>
+          <div class="legend-item"><span class="legend-dot" style="background:#00A99D"></span>教科横断・PBL <strong style="margin-left:auto">22%</strong></div>
+          <div class="legend-item"><span class="legend-dot" style="background:#D4A017"></span>生徒指導・面談 <strong style="margin-left:auto">14%</strong></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 横展開DB Map -->
+  <h2 class="section-title">横展開DB <span class="sub">/ Cross-deployment Database</span></h2>
+  <div class="grid grid-1-2" style="margin-bottom:24px">
+    <div class="card">
+      <div class="card-head">
+        <div class="card-title"><span class="icon gold">X</span>全国導入マップ</div>
+        <span class="badge gold">100校</span>
+      </div>
+      <svg class="japan-map" viewBox="0 0 280 320" xmlns="http://www.w3.org/2000/svg">
+        <!-- Simplified Japan silhouette -->
+        <path d="M 60 30 Q 80 28 95 40 L 110 55 Q 105 70 115 80 L 130 90 Q 145 105 138 125 L 145 145 Q 160 155 155 175 L 170 195 Q 185 205 180 225 L 195 245 Q 210 260 200 280 L 180 295 Q 160 285 150 270 L 130 255 Q 115 245 105 230 L 90 215 Q 75 200 80 180 L 70 160 Q 55 145 65 125 L 55 105 Q 45 85 55 65 L 60 30 Z" fill="#E2E8F0" stroke="#94A3B8" stroke-width="1"/>
+        <!-- Hokkaido -->
+        <path d="M 200 40 Q 230 35 240 55 L 250 75 Q 240 90 215 85 L 200 70 L 200 40 Z" fill="#E2E8F0" stroke="#94A3B8" stroke-width="1"/>
+        <!-- Kyushu -->
+        <path d="M 30 240 Q 50 235 55 255 L 50 275 Q 35 280 25 265 L 30 240 Z" fill="#E2E8F0" stroke="#94A3B8" stroke-width="1"/>
+        <!-- Okinawa -->
+        <circle cx="25" cy="305" r="6" fill="#E2E8F0" stroke="#94A3B8" stroke-width="1"/>
+
+        <!-- Pins (cluster) -->
+        <circle class="pin gold" cx="218" cy="60" r="6"/>
+        <text x="228" y="63" font-size="8" fill="#0F172A" font-weight="700">北海道 8校</text>
+
+        <circle class="pin" cx="135" cy="100" r="8"/>
+        <text x="148" y="104" font-size="8" fill="#0F172A" font-weight="700">東京 14校</text>
+
+        <circle class="pin teal" cx="125" cy="125" r="6"/>
+        <text x="137" y="128" font-size="7" fill="#0F172A" font-weight="700">神奈川 6校</text>
+
+        <circle class="pin" cx="100" cy="145" r="7"/>
+        <text x="40" y="148" font-size="7" fill="#0F172A" font-weight="700">愛知 9校</text>
+
+        <circle class="pin gold" cx="85" cy="175" r="9"/>
+        <text x="14" y="178" font-size="7" fill="#0F172A" font-weight="700">大阪 18校</text>
+
+        <circle class="pin teal" cx="70" cy="195" r="6"/>
+        <text x="2" y="198" font-size="7" fill="#0F172A" font-weight="700">広島 5校</text>
+
+        <circle class="pin" cx="155" cy="210" r="7"/>
+        <text x="168" y="213" font-size="7" fill="#0F172A" font-weight="700">千葉 8校</text>
+
+        <circle class="pin gold" cx="40" cy="255" r="7"/>
+        <text x="50" y="258" font-size="7" fill="#0F172A" font-weight="700">福岡 11校</text>
+
+        <circle class="pin teal" cx="25" cy="305" r="5"/>
+        <text x="35" y="308" font-size="7" fill="#0F172A" font-weight="700">沖縄 3校</text>
+      </svg>
+      <div style="display:flex;gap:14px;font-size:10.5px;margin-top:8px;color:var(--text-sub)">
+        <span><span class="legend-dot" style="background:var(--accent);display:inline-block;margin-right:4px"></span>拠点校</span>
+        <span><span class="legend-dot" style="background:var(--gold);display:inline-block;margin-right:4px"></span>協力校</span>
+        <span><span class="legend-dot" style="background:var(--teal);display:inline-block;margin-right:4px"></span>展開検証中</span>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-head">
+        <div class="card-title"><span class="icon">X</span>拠点校から配布された授業テンプレート</div>
+        <button class="btn btn-ghost btn-sm">全件表示</button>
+      </div>
+      <table class="tbl">
+        <thead>
+          <tr><th style="width:32%">テンプレート名</th><th>拠点校</th><th>カテゴリ</th><th class="col-num">展開校数</th><th class="col-num">評価</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>地域産業×SDGs フィールドワーク</strong></td><td>北海道立函館高校</td><td><span class="badge red">探究</span></td><td class="col-num">42校</td><td class="col-num">★4.8</td></tr>
+          <tr><td><strong>AIで地元商店街DX提案</strong></td><td>大阪府立北野高校</td><td><span class="badge">PBL</span></td><td class="col-num">37校</td><td class="col-num">★4.7</td></tr>
+          <tr><td><strong>朝日新聞時事素材×小論文</strong></td><td>東京都立日比谷高校</td><td><span class="badge gold">教科横断</span></td><td class="col-num">68校</td><td class="col-num">★4.9</td></tr>
+          <tr><td><strong>地元企業インタビュー実習</strong></td><td>福岡県立修猷館高校</td><td><span class="badge red">キャリア</span></td><td class="col-num">29校</td><td class="col-num">★4.6</td></tr>
+          <tr><td><strong>研究室型・課題探究プログラム</strong></td><td>神奈川県立横浜翠嵐</td><td><span class="badge green">理数</span></td><td class="col-num">24校</td><td class="col-num">★4.7</td></tr>
+          <tr><td><strong>多様な学び・遠隔接続モデル</strong></td><td>愛知県立旭丘高校</td><td><span class="badge">遠隔</span></td><td class="col-num">18校</td><td class="col-num">★4.5</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- 申請資料出力 -->
+  <h2 class="section-title">申請資料出力 <span class="sub">/ One-click Report Generation</span></h2>
+  <div class="grid grid-2" style="margin-bottom:24px">
+    <div class="card">
+      <div class="card-head">
+        <div class="card-title"><span class="icon red">P</span>県教委・文科省向け成果資料</div>
+        <button class="btn btn-red" onclick="generateReport()">▶ 即時生成</button>
+      </div>
+      <p style="font-size:12px;color:var(--text-sub);margin-bottom:14px;line-height:1.7">実施ログ・KPI・生徒成長データを統合し、申請書類フォーマットに自動転用。3年間の取組成果を1分で資料化。</p>
+      <div class="doc-preview">
+        <div class="doc-stamp">サンプル</div>
+        <h5>令和8年度 探究・キャリア教育実践成果報告書</h5>
+        <div class="doc-meta">提出先：◯◯県教育委員会／提出日：2026.05.25</div>
+        <div class="doc-body">
+          <p><span class="label">▍取組概要：</span>副担任mirAI NEXTを基盤とした探究型授業の全学年導入</p>
+          <p><span class="label">▍実施授業数：</span>年間 1,036コマ（前年比 +148%）</p>
+          <p><span class="label">▍生徒振り返り蓄積数：</span>14.2回／人・年（全国平均比 3.6倍）</p>
+          <p><span class="label">▍進路実現率：</span>94.3%（前年比 +8.2pt）</p>
+          <p><span class="label">▍特筆事項：</span>朝日新聞社グループ提供時事素材を42単元で活用、生徒の社会課題認識度を質問紙調査で測定し全項目で有意な向上を確認…</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-head">
+        <div class="card-title"><span class="icon purple">A</span>提供機能</div>
+      </div>
+      <div style="display:grid;gap:12px">
+        <div style="display:flex;gap:14px;padding:14px;background:linear-gradient(135deg,#F8FAFE 0%,#fff 100%);border:1px solid var(--line);border-radius:10px">
+          <div style="width:42px;height:42px;border-radius:10px;background:linear-gradient(135deg,var(--accent) 0%,#FF8585 100%);display:grid;place-items:center;color:#fff;font-size:18px;font-weight:900;flex-shrink:0">①</div>
+          <div>
+            <h4 style="font-size:13px;font-weight:800;margin-bottom:2px">企業からの提供プログラム</h4>
+            <p style="font-size:11px;color:var(--text-sub);line-height:1.6">朝日新聞社グループのメディア・教材ネットワークを活用した社会課題記事・時事素材を即配信。</p>
+          </div>
+        </div>
+        <div style="display:flex;gap:14px;padding:14px;background:linear-gradient(135deg,#F8FAFE 0%,#fff 100%);border:1px solid var(--line);border-radius:10px">
+          <div style="width:42px;height:42px;border-radius:10px;background:linear-gradient(135deg,var(--gold) 0%,#FFD23F 100%);display:grid;place-items:center;color:#fff;font-size:18px;font-weight:900;flex-shrink:0">②</div>
+          <div>
+            <h4 style="font-size:13px;font-weight:800;margin-bottom:2px">キャリアデザイン シュミレーター</h4>
+            <p style="font-size:11px;color:var(--text-sub);line-height:1.6">3年間の振り返りデータから、興味関心・強み・志望可能性を可視化し、進路シナリオを複数提示。</p>
+          </div>
+        </div>
+        <div style="display:flex;gap:14px;padding:14px;background:linear-gradient(135deg,#F8FAFE 0%,#fff 100%);border:1px solid var(--line);border-radius:10px">
+          <div style="width:42px;height:42px;border-radius:10px;background:linear-gradient(135deg,var(--teal) 0%,#22D3CB 100%);display:grid;place-items:center;color:#fff;font-size:18px;font-weight:900;flex-shrink:0">③</div>
+          <div>
+            <h4 style="font-size:13px;font-weight:800;margin-bottom:2px">キャリアナビ機能</h4>
+            <p style="font-size:11px;color:var(--text-sub);line-height:1.6">大学・職業データと生徒データをAIマッチング。志望理由ドラフトと面談シナリオを自動生成。</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 統合型校内DXハイスクール -->
+  <div class="card" style="background:linear-gradient(135deg,#0B2E5C 0%,#1853A6 100%);color:#fff;border:none">
+    <h3 style="font-size:16px;font-weight:900;margin-bottom:8px">統合型校内DXハイスクール中核拠点として、1つの空間で学校を変える</h3>
+    <p style="font-size:12px;opacity:.85;margin-bottom:16px">空間連動層 × 授業運用層 × 成長・進路接続層が一体運用される、N-E.X.T.世代の学校基盤</p>
+    <div class="grid grid-4">
+      <div style="background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.15);border-radius:10px;padding:14px"><strong style="font-size:12px">空間連動層</strong><p style="font-size:11px;opacity:.8;margin-top:4px;line-height:1.6">空間×授業対応表／探究ホーム／発表・遠隔席の割付／型別利用実績・動線可視化</p></div>
+      <div style="background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.15);border-radius:10px;padding:14px"><strong style="font-size:12px">授業運用層</strong><p style="font-size:11px;opacity:.8;margin-top:4px;line-height:1.6">テーマ登録・授業生成／教材・ルーブリック自動化／実施ログ・横展開DB／発信素材自動生成</p></div>
+      <div style="background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.15);border-radius:10px;padding:14px"><strong style="font-size:12px">成長・進路接続層</strong><p style="font-size:11px;opacity:.8;margin-top:4px;line-height:1.6">振り返り→自己理解→面談準備／志望理由の整理／3年間の成長記録／地域定着意識</p></div>
+      <div style="background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.15);border-radius:10px;padding:14px"><strong style="font-size:12px">メディア・教材連携</strong><p style="font-size:11px;opacity:.8;margin-top:4px;line-height:1.6">朝日新聞社グループの時事素材／先生コネクト・横展開／研究成果の社会発信</p></div>
+    </div>
+  </div>
+
+</section>
+
+<!-- ============ TEACHER VIEW ============ -->
+<section class="view" id="view-teacher">
+
+  <div class="hero" style="background:linear-gradient(135deg,#1853A6 0%,#00A99D 100%)">
+    <div class="hero-content">
+      <div>
+        <h2>授業準備の時間を<span class="em">62%削減</span>、生徒と向き合う時間を最大化</h2>
+        <p>テーマを入力するだけで、AIが学習指導要領準拠の授業案・教材・ルーブリックを即時生成。スライド、ワークシート、評価まで一気通貫。</p>
+      </div>
+      <div class="hero-kpis">
+        <div class="hero-kpi"><div class="num">8.4h</div><div class="lbl">週あたり削減時間</div></div>
+        <div class="hero-kpi"><div class="num">3秒</div><div class="lbl">授業案生成</div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- テーマ登録 → 授業生成 -->
+  <h2 class="section-title">テーマ登録 → 授業自動生成 <span class="sub">/ Theme to Lesson in Seconds</span></h2>
+  <div class="grid grid-1-2" style="margin-bottom:24px">
+    <div class="card">
+      <div class="card-head">
+        <div class="card-title"><span class="icon">T</span>テーマ登録</div>
+      </div>
+
+      <div class="form-row">
+        <label>テーマカテゴリ</label>
+        <div class="chip-set">
+          <span class="chip active" onclick="toggleChip(this,'cat')">企業連携</span>
+          <span class="chip" onclick="toggleChip(this,'cat')">地域課題</span>
+          <span class="chip" onclick="toggleChip(this,'cat')">研究テーマ</span>
+          <span class="chip" onclick="toggleChip(this,'cat')">時事・社会</span>
+        </div>
+      </div>
+
+      <div class="form-row">
+        <label>授業テーマ</label>
+        <input type="text" id="themeInput" value="地元商店街のDXをAIで提案する">
+      </div>
+
+      <div class="form-row">
+        <label>対象学年</label>
+        <select id="gradeSelect">
+          <option>高校1年</option>
+          <option selected>高校2年</option>
+          <option>高校3年</option>
+        </select>
+      </div>
+
+      <div class="form-row">
+        <label>授業時間 / コマ数</label>
+        <div class="chip-set">
+          <span class="chip" onclick="toggleChip(this,'time')">1コマ</span>
+          <span class="chip active" onclick="toggleChip(this,'time')">3コマ</span>
+          <span class="chip" onclick="toggleChip(this,'time')">単元(8コマ)</span>
+        </div>
+      </div>
+
+      <div class="form-row">
+        <label>育成したい資質・能力</label>
+        <div class="chip-set">
+          <span class="chip active" onclick="toggleChip(this,null,true)">課題発見力</span>
+          <span class="chip active" onclick="toggleChip(this,null,true)">情報活用</span>
+          <span class="chip" onclick="toggleChip(this,null,true)">協働性</span>
+          <span class="chip active" onclick="toggleChip(this,null,true)">表現力</span>
+        </div>
+      </div>
+
+      <button class="btn btn-red" style="width:100%;justify-content:center;padding:14px;font-size:14px" onclick="generateLesson()">⚡ AIで授業を自動生成</button>
+    </div>
+
+    <div class="ai-gen">
+      <div class="ai-gen-head">
+        <div class="ai-icon">AI</div>
+        <div>
+          <h3>授業案ジェネレーター</h3>
+          <p>Powered by mirAI Curriculum Maker・学習指導要領準拠</p>
+        </div>
+      </div>
+      <div class="ai-output" id="aiOutput">
+        <div style="opacity:.6;font-style:italic">⚡ 左側のフォームで「AIで授業を自動生成」ボタンを押すと、ここに授業案がリアルタイムで生成されます。</div>
+      </div>
+      <div class="ai-progress"><div class="ai-progress-bar" id="aiProgress"></div></div>
+    </div>
+  </div>
+
+  <!-- ルーブリック -->
+  <h2 class="section-title">ルーブリック自動生成 <span class="sub">/ Auto-generated Rubrics</span></h2>
+  <div class="card" style="margin-bottom:24px">
+    <div class="card-head">
+      <div class="card-title"><span class="icon teal">R</span>「地元商店街のDXをAIで提案する」評価ルーブリック</div>
+      <div style="display:flex;gap:8px">
+        <button class="btn btn-ghost btn-sm">📋 PDF出力</button>
+        <button class="btn btn-primary btn-sm">スライド・ワークシート同時生成</button>
+      </div>
+    </div>
+    <table class="rubric">
+      <thead>
+        <tr>
+          <th style="width:18%">評価観点</th>
+          <th class="lv-S">S（卓越）</th>
+          <th class="lv-A">A（十分達成）</th>
+          <th class="lv-B">B（おおむね達成）</th>
+          <th class="lv-C">C（要支援）</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td class="lvl">課題発見力</td>
+          <td>地域固有の構造的課題を複数の視点で特定し、データで裏付けできる</td>
+          <td>地域の課題を独自視点で発見し、根拠を示せる</td>
+          <td>商店街の課題を1つ以上発見できる</td>
+          <td>課題発見に支援が必要</td>
+        </tr>
+        <tr>
+          <td class="lvl">情報活用</td>
+          <td>一次情報・統計・AIツールを統合し信頼性を検証している</td>
+          <td>複数情報源を参照し提案根拠を示せる</td>
+          <td>必要な情報を調べてまとめられる</td>
+          <td>情報源の選択に支援が必要</td>
+        </tr>
+        <tr>
+          <td class="lvl">提案の独創性</td>
+          <td>既存事例にない新しい仕組みを提案し、実現可能性も検討している</td>
+          <td>独自の工夫がある提案ができる</td>
+          <td>テンプレートに沿った提案ができる</td>
+          <td>提案構成に支援が必要</td>
+        </tr>
+        <tr>
+          <td class="lvl">表現・発信力</td>
+          <td>多様な聴衆を想定し、効果的なメディア選択で発信できる</td>
+          <td>論理的でわかりやすいプレゼンができる</td>
+          <td>準備した内容を最後まで発表できる</td>
+          <td>発表構成に支援が必要</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- 実施ログ + 空間連動 -->
+  <div class="grid grid-2" style="margin-bottom:24px">
+    <div class="card">
+      <div class="card-head">
+        <div class="card-title"><span class="icon orange">G</span>実施ログ</div>
+        <span class="badge">本日 5コマ実施</span>
+      </div>
+      <table class="tbl">
+        <thead><tr><th>時限</th><th>クラス</th><th>テーマ</th><th>参加率</th></tr></thead>
+        <tbody>
+          <tr><td>1</td><td>2-A</td><td>地元商店街DX</td><td><strong style="color:var(--green)">98%</strong></td></tr>
+          <tr><td>2</td><td>2-B</td><td>地元商店街DX</td><td><strong style="color:var(--green)">100%</strong></td></tr>
+          <tr><td>3</td><td>1-C</td><td>朝日新聞×時事討論</td><td><strong style="color:var(--green)">96%</strong></td></tr>
+          <tr><td>4</td><td>3-A</td><td>志望理由ブラッシュアップ</td><td><strong style="color:var(--orange)">88%</strong></td></tr>
+          <tr><td>5</td><td>2-C</td><td>地元商店街DX</td><td><strong style="color:var(--green)">94%</strong></td></tr>
+        </tbody>
+      </table>
+      <div style="margin-top:14px;padding:12px;background:#FEF3C7;border-radius:8px;font-size:11.5px">
+        <strong style="color:#B45309">▶ AI洞察：</strong> 3-Aの参加率がやや低下。<strong>面談データから3名の振り返り未提出</strong>を検知。個別フォロー推奨。
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-head">
+        <div class="card-title"><span class="icon purple">S</span>空間連動：座席自動割付</div>
+        <button class="btn btn-ghost btn-sm">再配置</button>
+      </div>
+      <div class="classroom">
+        <div class="zone home">
+          <div>
+            <div class="zlbl">探究ホーム</div>
+            <div class="znum">24席</div>
+          </div>
+          <div>
+            <span class="seat taken"></span><span class="seat taken"></span><span class="seat taken"></span><span class="seat taken"></span><span class="seat taken"></span><span class="seat taken"></span>
+            <span class="seat taken"></span><span class="seat taken"></span><span class="seat"></span><span class="seat taken"></span><span class="seat taken"></span><span class="seat taken"></span>
+          </div>
+        </div>
+        <div class="zone present">
+          <div>
+            <div class="zlbl">発表エリア</div>
+            <div class="znum">8席</div>
+          </div>
+          <div><span class="seat taken"></span><span class="seat taken"></span><span class="seat taken"></span><span class="seat"></span></div>
+        </div>
+        <div class="zone consult">
+          <div>
+            <div class="zlbl">相談・個別席</div>
+            <div class="znum">6席</div>
+          </div>
+          <div><span class="seat taken"></span><span class="seat taken"></span><span class="seat"></span></div>
+        </div>
+        <div class="zone remote">
+          <div>
+            <div class="zlbl">遠隔接続席</div>
+            <div class="znum">4席</div>
+          </div>
+          <div><span class="seat taken"></span><span class="seat taken"></span></div>
+        </div>
+      </div>
+      <p style="font-size:11px;color:var(--text-sub);margin-top:10px;line-height:1.6">本日のテーマ「商店街DX」に最適化された座席配置を自動提案。班別ディスカッション中心のため探究ホームを48%、発表ローテーション可能な発表エリアを確保。</p>
+    </div>
+  </div>
+
+</section>
+
+<!-- ============ STUDENT VIEW ============ -->
+<section class="view" id="view-student">
+
+  <div class="hero" style="background:linear-gradient(135deg,#E60012 0%,#7C3AED 100%)">
+    <div class="hero-content">
+      <div>
+        <h2>受講後の振り返りを<span class="em">AI対話</span>で、自己理解と進路につなぐ</h2>
+        <p>副担任mirAIがあなたの3年間の学びを記憶し、振り返り → 自己理解 → 志望理由 → 面談準備まで、伴走サポートします。</p>
+      </div>
+      <div class="hero-kpis">
+        <div class="hero-kpi"><div class="num">142</div><div class="lbl">対話回数</div></div>
+        <div class="hero-kpi"><div class="num">87%</div><div class="lbl">自己理解スコア</div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- mirAI Chat + Career Radar -->
+  <div class="grid grid-2" style="margin-bottom:24px">
+    <div class="card">
+      <div class="card-head">
+        <div class="card-title"><span class="icon red">M</span>副担任mirAI 対話</div>
+        <span class="badge red">対話中</span>
+      </div>
+      <div class="chat">
+        <div class="chat-log" id="chatLog">
+          <div class="msg ai">
+            <div class="msg-avatar">m</div>
+            <div class="msg-bubble">おかえりなさい、佐藤さん。今日の「商店街DX」の授業、お疲れさまでした。今日のディスカッションで一番印象に残ったことは何ですか？</div>
+          </div>
+          <div class="msg me">
+            <div class="msg-avatar">私</div>
+            <div class="msg-bubble">高齢の店主さんがDXに前向きだったのが意外でした。私たちが想定してた「ITが苦手」って先入観が崩れて。</div>
+          </div>
+          <div class="msg ai">
+            <div class="msg-avatar">m</div>
+            <div class="msg-bubble">いい気づきですね。佐藤さんは前回も「現場で会ってみると想定と違う」という発見を書いていました。<strong>"思い込みを現場で検証する"</strong>姿勢が、佐藤さんの強みになってきていますね。<br><br>この強みは、佐藤さんが志望理由に書いている「社会調査」分野で活きそうです。今日の経験を志望理由のエピソードに使ってみませんか？</div>
+          </div>
+        </div>
+        <div class="quick-replies">
+          <span class="qr" onclick="addUserMsg(this.textContent)">志望理由に書きたい</span>
+          <span class="qr" onclick="addUserMsg(this.textContent)">もっと振り返りたい</span>
+          <span class="qr" onclick="addUserMsg(this.textContent)">面談で話したい</span>
+        </div>
+        <div class="chat-input">
+          <input type="text" id="chatInput" placeholder="メッセージを入力..." onkeydown="if(event.key==='Enter')sendChat()">
+          <button class="btn btn-red" onclick="sendChat()">送信</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-head">
+        <div class="card-title"><span class="icon gold">②</span>キャリアデザイン シュミレーター</div>
+        <span class="badge gold">3年間データ統合</span>
+      </div>
+      <div class="radar-wrap">
+        <svg class="radar" viewBox="0 0 240 240">
+          <!-- Grid -->
+          <polygon points="120,30 195,75 195,165 120,210 45,165 45,75" fill="none" stroke="#E2E8F0" stroke-width="1"/>
+          <polygon points="120,60 170,87 170,153 120,180 70,153 70,87" fill="none" stroke="#E2E8F0" stroke-width="1"/>
+          <polygon points="120,90 145,105 145,135 120,150 95,135 95,105" fill="none" stroke="#E2E8F0" stroke-width="1"/>
+          <!-- Axis -->
+          <line x1="120" y1="30" x2="120" y2="210" stroke="#E2E8F0" stroke-width="1"/>
+          <line x1="45" y1="75" x2="195" y2="165" stroke="#E2E8F0" stroke-width="1"/>
+          <line x1="45" y1="165" x2="195" y2="75" stroke="#E2E8F0" stroke-width="1"/>
+          <!-- Data (Year 1, faded) -->
+          <polygon points="120,75 170,90 160,150 120,180 80,150 70,90" fill="rgba(212,160,23,.15)" stroke="#D4A017" stroke-width="1.5" stroke-dasharray="3 3"/>
+          <!-- Data (Year 3 = current) -->
+          <polygon points="120,42 185,80 180,160 120,195 60,160 55,80" fill="rgba(230,0,18,.18)" stroke="#E60012" stroke-width="2"/>
+          <!-- Labels -->
+          <text x="120" y="22" text-anchor="middle" font-size="10" font-weight="700" fill="#0F172A">課題発見</text>
+          <text x="205" y="72" font-size="10" font-weight="700" fill="#0F172A">情報活用</text>
+          <text x="205" y="172" font-size="10" font-weight="700" fill="#0F172A">表現力</text>
+          <text x="120" y="226" text-anchor="middle" font-size="10" font-weight="700" fill="#0F172A">協働性</text>
+          <text x="35" y="172" text-anchor="end" font-size="10" font-weight="700" fill="#0F172A">独創性</text>
+          <text x="35" y="72" text-anchor="end" font-size="10" font-weight="700" fill="#0F172A">非認知</text>
+        </svg>
+        <div class="radar-info">
+          <h4>3年間の成長</h4>
+          <div class="radar-skill"><span>課題発見</span><span class="v">68 → 92</span></div>
+          <div class="radar-skill"><span>情報活用</span><span class="v">55 → 88</span></div>
+          <div class="radar-skill"><span>表現力</span><span class="v">62 → 85</span></div>
+          <div class="radar-skill"><span>協働性</span><span class="v">70 → 90</span></div>
+          <div class="radar-skill"><span>独創性</span><span class="v">58 → 86</span></div>
+          <div class="radar-skill"><span>非認知</span><span class="v">65 → 89</span></div>
+          <div style="margin-top:10px;padding:8px 10px;background:#FFE5E5;border-radius:6px;font-size:11px;color:var(--accent);font-weight:700">▲ 全領域で前年比+15%以上の成長</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ポートフォリオ + キャリアナビ -->
+  <div class="grid grid-2" style="margin-bottom:24px">
+    <div class="card">
+      <div class="card-head">
+        <div class="card-title"><span class="icon">P</span>3年間の学びポートフォリオ</div>
+        <span class="badge">142 エントリ</span>
+      </div>
+      <div class="timeline">
+        <div class="tl-item">
+          <div class="tl-date">2026.05 ｜ 高3</div>
+          <div class="tl-title">商店街DX提案プロジェクト</div>
+          <div class="tl-desc">高齢店主の積極性に気づき、「思い込み検証型の社会調査」への興味を深める。<br><span style="color:var(--accent);font-weight:700">→ 志望理由に活用候補</span></div>
+        </div>
+        <div class="tl-item y2">
+          <div class="tl-date">2025.11 ｜ 高2</div>
+          <div class="tl-title">朝日新聞時事素材×小論文</div>
+          <div class="tl-desc">少子化と地方経済の関連を、統計とインタビューで多角的に分析。表現力スコアが急伸。</div>
+        </div>
+        <div class="tl-item y2">
+          <div class="tl-date">2025.07 ｜ 高2</div>
+          <div class="tl-title">企業連携 地元百貨店マーケティング</div>
+          <div class="tl-desc">想定顧客像のずれを発見、ペルソナを再設計し提案が採用された。</div>
+        </div>
+        <div class="tl-item y3">
+          <div class="tl-date">2024.10 ｜ 高1</div>
+          <div class="tl-title">研究室見学・社会学</div>
+          <div class="tl-desc">大学の社会調査ゼミを訪問。「現場で確かめる学問」への関心が芽生える。</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-head">
+        <div class="card-title"><span class="icon teal">③</span>キャリアナビ機能</div>
+        <span class="badge green">AIマッチング</span>
+      </div>
+      <p style="font-size:11.5px;color:var(--text-sub);margin-bottom:14px;line-height:1.7">あなたの3年間のデータと、全国の大学・職業データをマッチング。志望理由ドラフトと面談シナリオも自動生成します。</p>
+
+      <h4 style="font-size:12px;font-weight:700;color:var(--text-sub);margin-bottom:8px">▍ おすすめ進路（適合度順）</h4>
+      <div style="display:grid;gap:8px">
+        <div style="display:flex;align-items:center;gap:10px;padding:12px;background:linear-gradient(90deg,#FFE5E5 0%,#fff 100%);border-radius:8px;border-left:3px solid var(--accent)">
+          <div style="font-size:18px;font-weight:900;color:var(--accent);font-family:'Inter',sans-serif;min-width:48px">96%</div>
+          <div style="flex:1"><strong style="font-size:12.5px">社会学部 社会調査コース</strong><p style="font-size:10.5px;color:var(--text-sub);margin-top:2px">A大学・B大学・C大学（推薦可）</p></div>
+        </div>
+        <div style="display:flex;align-items:center;gap:10px;padding:12px;background:linear-gradient(90deg,#FEF3C7 0%,#fff 100%);border-radius:8px;border-left:3px solid var(--gold)">
+          <div style="font-size:18px;font-weight:900;color:#B45309;font-family:'Inter',sans-serif;min-width:48px">89%</div>
+          <div style="flex:1"><strong style="font-size:12.5px">地域デザイン学部</strong><p style="font-size:10.5px;color:var(--text-sub);margin-top:2px">D大学・E大学（総合型可）</p></div>
+        </div>
+        <div style="display:flex;align-items:center;gap:10px;padding:12px;background:linear-gradient(90deg,#DCFCE7 0%,#fff 100%);border-radius:8px;border-left:3px solid var(--green)">
+          <div style="font-size:18px;font-weight:900;color:var(--green);font-family:'Inter',sans-serif;min-width:48px">82%</div>
+          <div style="flex:1"><strong style="font-size:12.5px">経営学部 マーケティング</strong><p style="font-size:10.5px;color:var(--text-sub);margin-top:2px">F大学・G大学</p></div>
+        </div>
+      </div>
+
+      <button class="btn btn-primary" style="width:100%;margin-top:14px;justify-content:center" onclick="openShiboModal()">▶ 志望理由ドラフトを生成する</button>
+    </div>
+  </div>
+
+</section>
+
+</main>
+
+<footer>
+  <div class="footer-inner">
+    <div>
+      <strong style="color:#fff">副担任 mirAI NEXT</strong> ｜ 教育OS for N-E.X.T. ハイスクールパッケージ
+      <br>朝日新聞社グループ メディア・教材ネットワーク連携 ／ 学習指導要領準拠
+    </div>
+    <div style="text-align:right">
+      <div>Web申込み｜デモ体験・資料請求・ご相談</div>
+      <div style="margin-top:4px;color:#64748B">© 2026 mirAI NEXT｜confidential demo</div>
+    </div>
+  </div>
+</footer>
+
+<!-- ===== Modal ===== -->
+<div class="modal-bg" id="shiboModal">
+  <div class="modal">
+    <button class="modal-close" onclick="closeShiboModal()">×</button>
+    <h3>志望理由ドラフト</h3>
+    <p style="font-size:11px;color:var(--text-mute);margin-bottom:14px">3年間のポートフォリオから自動生成・確認後に編集可能</p>
+    <div class="doc-preview" id="shiboDoc">
+      <div class="doc-stamp">AI生成</div>
+      <h5>志望理由書 ドラフト v1.0</h5>
+      <div class="doc-meta">志望先：A大学 社会学部 社会調査コース</div>
+      <div class="doc-body" id="shiboBody"><p style="opacity:.5">生成中...</p></div>
+    </div>
+    <div style="display:flex;gap:8px;margin-top:14px">
+      <button class="btn btn-ghost" style="flex:1;justify-content:center" onclick="closeShiboModal()">閉じる</button>
+      <button class="btn btn-red" style="flex:1;justify-content:center" onclick="showToast('志望理由を保存しました')">保存して面談に持参</button>
+    </div>
+  </div>
+</div>
+
+<!-- ===== Toast ===== -->
+<div class="toast" id="toast"><span class="toast-dot"></span><span id="toastMsg">操作を完了しました</span></div>
+
+<script>
+  // ===== View Tabs =====
+  const tabs = document.querySelectorAll('.vtab');
+  const views = document.querySelectorAll('.view');
+  tabs.forEach(t => t.addEventListener('click', () => {
+    tabs.forEach(x => x.classList.remove('active'));
+    views.forEach(v => v.classList.remove('active'));
+    t.classList.add('active');
+    document.getElementById('view-' + t.dataset.view).classList.add('active');
+    window.scrollTo({top:0, behavior:'smooth'});
+  }));
+
+  // ===== Chips =====
+  function toggleChip(el, group, multi){
+    if(multi){ el.classList.toggle('active'); return; }
+    if(group){
+      el.parentElement.querySelectorAll('.chip').forEach(c=>c.classList.remove('active'));
+    }
+    el.classList.add('active');
+  }
+
+  // ===== AI Lesson Generation =====
+  const lessonText = `▍ 単元名：地元商店街のDXをAIで提案する（3コマ・高校2年・探究）
+
+▍ 1コマ目：現状把握とインタビュー設計
+  ・地元商店街の現状データ（売上推移・客層・SNS活用率）を朝日新聞地域版データから取得
+  ・店主インタビューの質問設計をグループで検討
+  ・「DXに対する世代別の心理障壁」を仮説立て
+
+▍ 2コマ目：現地調査と仮説検証
+  ・3名1組で実店舗を訪問、構造化インタビュー実施
+  ・想定との差異を記録、データシートに集約
+  ・mirAIが収集データのパターン分析を補助
+
+▍ 3コマ目：提案発表と相互評価
+  ・各班が「店主目線で実装可能なDX提案」を3分間プレゼン
+  ・店主役の地域連携員から実現可能性フィードバック
+  ・ルーブリックに基づく相互評価
+
+▍ 使用素材：
+  ・朝日新聞社グループ「地方経済2025」連載記事
+  ・経産省 中小企業デジタル化実態調査データ
+  ・mirAI連携：過去類似授業3件のテンプレート
+
+▍ 学習指導要領との対応：
+  探究の見方・考え方／情報の科学的な理解／社会との関わり`;
+
+  function generateLesson(){
+    const out = document.getElementById('aiOutput');
+    const prog = document.getElementById('aiProgress');
+    out.innerHTML = '';
+    prog.style.width = '0%';
+    let i = 0;
+    const total = lessonText.length;
+    const interval = setInterval(() => {
+      if(i >= total){
+        clearInterval(interval);
+        out.innerHTML = out.innerHTML.replace(/<span class="cursor"><\/span>$/, '');
+        prog.style.width = '100%';
+        showToast('授業案・教材・ルーブリックを生成しました');
+        return;
+      }
+      const c = lessonText[i];
+      out.innerHTML = out.innerHTML.replace(/<span class="cursor"><\/span>$/, '');
+      out.innerHTML += (c === '\n' ? '<br>' : escapeHtml(c)) + '<span class="cursor"></span>';
+      i++;
+      prog.style.width = (i/total*100) + '%';
+      out.scrollTop = out.scrollHeight;
+    }, 12);
+  }
+  function escapeHtml(c){
+    if(c === '<') return '&lt;';
+    if(c === '>') return '&gt;';
+    if(c === '&') return '&amp;';
+    if(c === ' ') return '&nbsp;';
+    return c;
+  }
+
+  // ===== Chat =====
+  function addUserMsg(text){
+    const log = document.getElementById('chatLog');
+    const div = document.createElement('div');
+    div.className = 'msg me';
+    div.innerHTML = `<div class="msg-avatar">私</div><div class="msg-bubble">${text}</div>`;
+    log.appendChild(div);
+    log.scrollTop = log.scrollHeight;
+    setTimeout(() => respondAI(text), 700);
+  }
+
+  function sendChat(){
+    const input = document.getElementById('chatInput');
+    if(!input.value.trim()) return;
+    addUserMsg(input.value);
+    input.value = '';
+  }
+
+  function respondAI(userText){
+    const log = document.getElementById('chatLog');
+    let resp = '';
+    if(userText.includes('志望理由')){
+      resp = 'いいですね。今日の発見「店主さんがDXに前向き＝思い込みの検証」というエピソードを、志望理由の<strong>「私の探究姿勢」</strong>のパートに組み込みましょう。下のキャリアナビから志望理由ドラフトを生成すると、A大学社会学部の出題傾向に最適化された文面を準備できます。';
+    }else if(userText.includes('振り返り')){
+      resp = '今日のセッションを<strong>3観点</strong>で深めましょう。①事前の仮説、②現場で覆ったこと、③その理由をどう説明するか。佐藤さんは②までは明確に書けています。③を一緒に考えてみますか？';
+    }else if(userText.includes('面談')){
+      resp = '次回の面談で、今日のエピソードを<strong>「STAR法」</strong>で整理しておきますね。S(状況)・T(課題)・A(行動)・R(結果)で構造化し、面談シナリオを面談準備タブに保存しました。';
+    }else{
+      resp = 'なるほど。佐藤さんの3年間のデータと照らすと、その視点は<strong>「社会調査・フィールドワーク」志向</strong>の特徴がよく出ていますね。もう少し詳しく聞かせてください。';
+    }
+    const div = document.createElement('div');
+    div.className = 'msg ai';
+    div.innerHTML = `<div class="msg-avatar">m</div><div class="msg-bubble">${resp}</div>`;
+    log.appendChild(div);
+    log.scrollTop = log.scrollHeight;
+  }
+
+  // ===== Report =====
+  function generateReport(){
+    showToast('成果報告書PDFを生成しました（demo）');
+  }
+
+  // ===== Shibo Modal =====
+  const shiboText = `<p><span class="label">▍ 私が貴学を志望する理由：</span></p>
+<p>私は高校3年間の探究活動を通じて、<strong>「思い込みを現場で検証する」</strong>姿勢を自分の学びの軸として育ててきました。特に高校2年次の地元商店街DXプロジェクトでは、「高齢の店主はITに消極的だ」という私たちの仮説が、実際の店主インタビューで完全に覆る経験をしました。この出来事は、社会調査において<strong>"現場の声を聞かずに語る危険性"</strong>を私に深く実感させました。</p>
+<p>貴学社会学部社会調査コースを志望する理由は、こうした「データと現場を往復する学問」を体系的に学びたいからです。3年間で蓄積した142件の振り返りログには、私が一貫して「想定との差異」に着目してきた記録が残っています。貴学の◯◯教授のフィールドワーク方法論講座で、この姿勢を学問として鍛え直したいと考えています。</p>
+<p><span class="label">▍ 入学後の学びの計画：</span></p>
+<p>1年次は調査統計の基礎、2年次から地方都市の社会移動を研究テーマとし…</p>`;
+
+  function openShiboModal(){
+    document.getElementById('shiboModal').classList.add('show');
+    const body = document.getElementById('shiboBody');
+    body.innerHTML = '<p style="opacity:.5">生成中...</p>';
+    setTimeout(() => { body.innerHTML = shiboText; }, 1200);
+  }
+  function closeShiboModal(){
+    document.getElementById('shiboModal').classList.remove('show');
+  }
+
+  // ===== Toast =====
+  function showToast(msg){
+    document.getElementById('toastMsg').textContent = msg;
+    const t = document.getElementById('toast');
+    t.classList.add('show');
+    setTimeout(() => t.classList.remove('show'), 2400);
+  }
+
+  // ===== Pin click =====
+  document.querySelectorAll('.pin').forEach(p => p.addEventListener('click', () => showToast('拠点校データを表示します（demo）')));
+</script>
+
+</body>
+</html>
